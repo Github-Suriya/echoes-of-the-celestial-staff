@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://bdefhumanoidgameplaytest01"]
+
+[ext_resource type="Script" path="res://tests/gameplay/default_humanoid_gameplay_test.gd" id="1_test_script"]
+[ext_resource type="PackedScene" uid="uid://dakmsdllxvfyu" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/combat_test_dummy.tscn" id="3_dummy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(2400, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_low"]
+size = Vector2(180, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_high"]
+size = Vector2(200, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_drop"]
+size = Vector2(160, 20)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.08, 0.1, 0.14, 0.88)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[node name="DefaultHumanoidGameplayTest" type="Node2D"]
+script = ExtResource("1_test_script")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Background" type="CanvasModulate" parent="World"]
+color = Color(0.9, 0.92, 0.95, 1)
+
+[node name="Backdrop" type="ColorRect" parent="World"]
+z_index = -10
+offset_left = -1000.0
+offset_top = -600.0
+offset_right = 3000.0
+offset_bottom = 600.0
+color = Color(0.12, 0.14, 0.18, 1)
+
+[node name="Ground" type="StaticBody2D" parent="World"]
+position = Vector2(600, 320)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="ColorRect" type="ColorRect" parent="World/Ground"]
+offset_left = -1200.0
+offset_top = -20.0
+offset_right = 1200.0
+offset_bottom = 20.0
+color = Color(0.2, 0.23, 0.28, 1)
+
+[node name="GroundDeco" type="ColorRect" parent="World/Ground"]
+offset_left = -1200.0
+offset_top = -20.0
+offset_right = 1200.0
+offset_bottom = -16.0
+color = Color(0.35, 0.4, 0.48, 1)
+
+[node name="Platforms" type="Node2D" parent="World"]
+
+[node name="PlatformLow" type="StaticBody2D" parent="World/Platforms"]
+position = Vector2(350, 240)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platforms/PlatformLow"]
+shape = SubResource("RectangleShape2D_plat_low")
+
+[node name="ColorRect" type="ColorRect" parent="World/Platforms/PlatformLow"]
+offset_left = -90.0
+offset_top = -10.0
+offset_right = 90.0
+offset_bottom = 10.0
+color = Color(0.26, 0.3, 0.36, 1)
+
+[node name="PlatformHigh" type="StaticBody2D" parent="World/Platforms"]
+position = Vector2(620, 160)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platforms/PlatformHigh"]
+shape = SubResource("RectangleShape2D_plat_high")
+
+[node name="ColorRect" type="ColorRect" parent="World/Platforms/PlatformHigh"]
+offset_left = -100.0
+offset_top = -10.0
+offset_right = 100.0
+offset_bottom = 10.0
+color = Color(0.26, 0.3, 0.36, 1)
+
+[node name="PlatformDrop" type="StaticBody2D" parent="World/Platforms"]
+position = Vector2(880, 220)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platforms/PlatformDrop"]
+shape = SubResource("RectangleShape2D_plat_drop")
+
+[node name="ColorRect" type="ColorRect" parent="World/Platforms/PlatformDrop"]
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.26, 0.3, 0.36, 1)
+
+[node name="CombatTestDummy" parent="World" instance=ExtResource("3_dummy")]
+position = Vector2(500, 300)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(150, 280)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="PanelContainer" parent="UI"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 580.0
+offset_bottom = 240.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="VBox" type="VBoxContainer" parent="UI/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CharLabel" type="Label" parent="UI/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
+text = "CHARACTER: DEFAULT HUMANOID (3D Live In-Place Rig)"
+
+[node name="MovementLabel" type="Label" parent="UI/Panel/VBox"]
+layout_mode = 2
+text = "Movement State: IDLE"
+
+[node name="CombatLabel" type="Label" parent="UI/Panel/VBox"]
+layout_mode = 2
+text = "Combat State: NONE"
+
+[node name="DefenseLabel" type="Label" parent="UI/Panel/VBox"]
+layout_mode = 2
+text = "Defense State: NORMAL"
+
+[node name="HealthLabel" type="Label" parent="UI/Panel/VBox"]
+layout_mode = 2
+text = "Health: 100 / 100"
+
+[node name="AnimLabel" type="Label" parent="UI/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+text = "Animation: idle"
+
+[node name="VelLabel" type="Label" parent="UI/Panel/VBox"]
+layout_mode = 2
+text = "Velocity: X=0.0  Y=0.0  |  Facing: RIGHT"
+
+[node name="ControlsGuide" type="Label" parent="UI/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.75, 0.8, 1)
+text = "A/D: Move | Space: Jump | J/LMB: Light Atk | K/RMB: Heavy | Shift: Dodge | Q: Parry"
+
+[node name="HBoxButtons" type="HBoxContainer" parent="UI/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HurtBtn" type="Button" parent="UI/Panel/VBox/HBoxButtons"]
+layout_mode = 2
+text = "Take 25 Dmg (H)"
+
+[node name="KillBtn" type="Button" parent="UI/Panel/VBox/HBoxButtons"]
+layout_mode = 2
+text = "Lethal Dmg (X)"
+
+[node name="HealBtn" type="Button" parent="UI/Panel/VBox/HBoxButtons"]
+layout_mode = 2
+text = "Heal +50"
+
+[node name="RespawnBtn" type="Button" parent="UI/Panel/VBox/HBoxButtons"]
+layout_mode = 2
+text = "Respawn (R)"

@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://bdefhumanoidanimtest01"]
+
+[ext_resource type="Script" path="res://tests/animation/default_humanoid_animation_test.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://wntma0p1106t" path="res://assets/characters/default_humanoid/animations/Idle.fbx" id="2_base_humanoid"]
+
+[sub_resource type="Environment" id="Environment_preview"]
+background_mode = 1
+background_color = Color(0.14, 0.16, 0.2, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.73, 0.8, 1)
+ambient_light_energy = 0.85
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(30, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.22, 0.24, 0.28, 1)
+roughness = 0.85
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.08, 0.1, 0.14, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[node name="DefaultHumanoidAnimationTest" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_preview")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.196175, 0.539169, 0, 0.939693, 0.34202, -0.573576, -0.280166, 0.769751, 5, 10, 5)
+shadow_enabled = true
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.819152, 0.067344, -0.569612, 0, 0.993068, 0.117537, 0.573576, 0.09628, -0.813473, -5, 5, -5)
+light_color = Color(0.65, 0.7, 0.8, 1)
+light_energy = 0.5
+
+[node name="GroundGrid" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_ground")
+surface_material_override/0 = SubResource("StandardMaterial3D_ground")
+
+[node name="Cameras" type="Node3D" parent="."]
+
+[node name="PerspCamera" type="Camera3D" parent="Cameras"]
+transform = Transform3D(0.707107, -0.241845, 0.664463, 0, 0.939693, 0.34202, -0.707107, -0.241845, 0.664463, 2.4, 1.7, 2.4)
+current = true
+fov = 60.0
+
+[node name="SideCamera" type="Camera3D" parent="Cameras"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.4, 1.1, 0)
+fov = 50.0
+
+[node name="FrontCamera" type="Camera3D" parent="Cameras"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 3.4)
+fov = 50.0
+
+[node name="DefaultHumanoid" parent="." instance=ExtResource("2_base_humanoid")]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="PanelContainer" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -260.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="HUD/Panel/VBox"]
+layout_mode = 2
+text = "DEFAULT HUMANOID ANIMATION TEST (Isolated)"
+
+[node name="AnimNameLabel" type="Label" parent="HUD/Panel/VBox"]
+layout_mode = 2
+text = "ANIMATION: idle"
+
+[node name="AnimInfoLabel" type="Label" parent="HUD/Panel/VBox"]
+layout_mode = 2
+text = "Time: 0.00s / 0.00s | Loop: Yes"
+
+[node name="ModeLabel" type="Label" parent="HUD/Panel/VBox"]
+layout_mode = 2
+text = "Root Motion: FULL ROOT MOTION (Key M to toggle In-Place)"
+
+[node name="SpeedLabel" type="Label" parent="HUD/Panel/VBox"]
+layout_mode = 2
+text = "Speed: 1.00x | State: PLAYING"
+
+[node name="GridContainer" type="GridContainer" parent="HUD/Panel/VBox"]
+layout_mode = 2
+columns = 4
+
+[node name="ControlsHBox" type="HBoxContainer" parent="HUD/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PauseBtn" type="Button" parent="HUD/Panel/VBox/ControlsHBox"]
+layout_mode = 2
+text = "Pause/Play (Space)"
+
+[node name="ModeBtn" type="Button" parent="HUD/Panel/VBox/ControlsHBox"]
+layout_mode = 2
+text = "In-Place / Root (M)"
+
+[node name="CamBtn" type="Button" parent="HUD/Panel/VBox/ControlsHBox"]
+layout_mode = 2
+text = "Cycle Camera (C)"
+
+[node name="SlowBtn" type="Button" parent="HUD/Panel/VBox/ControlsHBox"]
+layout_mode = 2
+text = "0.5x Slow"
+
+[node name="NormalBtn" type="Button" parent="HUD/Panel/VBox/ControlsHBox"]
+layout_mode = 2
+text = "1.0x Normal"
+
+[node name="ResetBtn" type="Button" parent="HUD/Panel/VBox/ControlsHBox"]
+layout_mode = 2
+text = "Reset Pos (Home)"
